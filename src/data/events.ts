@@ -1,5 +1,7 @@
 import type { MLFEvent } from '@/types';
 
-// No dated events for now: the Events page shows "Details of our next fundraiser
-// will be announced soon." (events.noUpcoming) until one is added here.
-export const events: MLFEvent[] = [];
+// Events are edited in Sanity (https://mesfiney.sanity.studio) and loaded by
+// src/lib/events.ts. Anything listed here is shown as well, as a fallback.
+// With no upcoming events the page says "Details of our next fundraiser will be
+// announced soon." (events.noUpcoming).
+export const events: Omit<MLFEvent, 'status'>[] = [];

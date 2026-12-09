@@ -1,7 +1,10 @@
 import type { MetadataRoute } from 'next';
 import { SITE } from '@/lib/constants';
+import { getEvents } from '@/lib/events';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE.url;
   const locales = ['en', 'ti'];
   const routes = [
@@ -17,7 +20,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/privacy',
   ];
 
-  return locales.flatMap((locale) =>
+  const events = await getEvents();
+
+  const pages = locales.flatMap((locale) =>
     routes.map((route) => ({
       url: `${baseUrl}/${locale}${route}`,
       lastModified: new Date(),
@@ -25,4 +30,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: route === '' ? 1 : route === '/donate' ? 0.9 : 0.7,
     }))
   );
+  const eventPages = locales.flatMap((locale) =>
+    events.map((event) => ({
+      url: `${baseUrl}/${locale}/events/${event.slug}`,
+      changeFrequency: 'weekly' as const,
+      priority: event.status === 'upcoming' ? 0.8 : 0.5,
+    }))
+  );
+  return [...pages, ...eventPages];
 }

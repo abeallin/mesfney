@@ -153,7 +153,14 @@
     "past": "ዝሓለፈ ፍጻመታት",
     "upcomingBadge": "ዝመጽእ",
     "thankYouTitle": "ንደገፍትና ነመስግን",
-    "thankYouDesc": "ንኹሎም ልገስትናን ወለንተኛታትናን ፍጻመታትናን ዕላማናን ዘኽእሉ ልባዊ ምስጋና። ልግስናኹም ህይወት ይቕይር።"
+    "thankYouDesc": "ንኹሎም ልገስትናን ወለንተኛታትናን ፍጻመታትናን ዕላማናን ዘኽእሉ ልባዊ ምስጋና። ልግስናኹም ህይወት ይቕይር።",
+    "pastBadge": "ዝሓለፈ",
+    "moreDetails": "ተወሳኺ ሓበሬታ",
+    "backToEvents": "ኩሎም ፍጻመታት",
+    "shareTitle": "ነዚ ፍጻመ ኣካፍሉ",
+    "share": "ኣካፍል",
+    "copyLink": "ሊንክ ቅዳሕ",
+    "linkCopied": "ሊንክ ተቐዲሑ"
   },
   "team": {
     "pageTitle": "ጋንታና ተላለዩ",
