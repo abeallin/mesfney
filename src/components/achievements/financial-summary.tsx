@@ -10,7 +10,7 @@ export function FinancialSummary({ locale }: FinancialSummaryProps) {
   const isTi = locale === 'ti';
   const totalRecord = financialRecords.find((r) => r.id === 'total');
   const lineItems = financialRecords.filter((r) => r.id !== 'total');
-  const totalAmount = totalRecord?.amountSpent || 24694.61;
+  const totalAmount = totalRecord?.amountSpent || 26694.61;
 
   return (
     <div className="overflow-hidden rounded-3xl border border-border bg-white shadow-xs lg:sticky lg:top-24">

@@ -62,16 +62,6 @@ export const teamMembers: TeamMember[] = [
     order: 6,
   },
   {
-    id: 'feben',
-    name: 'Feben',
-    nameTi: 'ፌበን',
-    role: 'finances',
-    title: 'Finances',
-    isCurrent: true,
-    isFounder: false,
-    order: 7,
-  },
-  {
     id: 'rahel',
     name: 'Rahel',
     nameTi: 'ራሄል',

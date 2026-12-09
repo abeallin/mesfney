@@ -58,46 +58,53 @@ export function ProjectCard({ project, locale, accent = 'brand' }: ProjectCardPr
         {description || achievement}
       </p>
 
-      {project.thankYouLetter && (
-        <div className="mt-5 rounded-2xl border border-trust-200 bg-trust-50/60 p-4">
-          <div className="flex items-center gap-2 text-sm font-medium text-trust-800">
-            <FileText className="size-4 text-trust-600" />
-            <span>
-              {(isTi && project.thankYouLetter.titleTi) ||
-                project.thankYouLetter.title}
-            </span>
-          </div>
-          {project.thankYouLetter.type === 'image' ? (
-            <a
-              href={project.thankYouLetter.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 block overflow-hidden rounded-xl border bg-white"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={project.thankYouLetter.url}
-                alt={project.thankYouLetter.title}
-                className="max-h-96 w-full object-contain"
-              />
-            </a>
-          ) : (
-            <div className="mt-3">
-              <iframe
-                src={project.thankYouLetter.url}
-                title={project.thankYouLetter.title}
-                className="h-96 w-full rounded-xl border bg-white"
-              />
-              <a
-                href={project.thankYouLetter.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 inline-block text-xs font-medium text-trust-700 hover:underline"
+      {project.thankYouLetters && project.thankYouLetters.length > 0 && (
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          {project.thankYouLetters.map((letter) => {
+            const letterTitle = (isTi && letter.titleTi) || letter.title;
+            const fullHref = letter.pdfUrl || letter.url;
+            return (
+              <div
+                key={letter.url}
+                className="rounded-2xl border border-trust-200 bg-trust-50/60 p-4"
               >
-                Open full document
-              </a>
-            </div>
-          )}
+                <div className="flex items-start gap-2 text-sm font-medium text-trust-800">
+                  <FileText className="mt-0.5 size-4 shrink-0 text-trust-600" />
+                  <span>{letterTitle}</span>
+                </div>
+                {letter.type === 'image' ? (
+                  <a
+                    href={fullHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 block overflow-hidden rounded-xl border bg-white"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={letter.url}
+                      alt={letterTitle}
+                      loading="lazy"
+                      className="max-h-96 w-full object-contain object-top"
+                    />
+                  </a>
+                ) : (
+                  <iframe
+                    src={letter.url}
+                    title={letterTitle}
+                    className="mt-3 h-96 w-full rounded-xl border bg-white"
+                  />
+                )}
+                <a
+                  href={fullHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-block py-1 text-xs font-medium text-trust-700 hover:underline"
+                >
+                  {isTi ? 'ምሉእ ሰነድ ክፈት' : 'Open full letter'}
+                </a>
+              </div>
+            );
+          })}
         </div>
       )}
 
