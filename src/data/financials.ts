@@ -48,4 +48,13 @@ export const financialRecords: FinancialRecord[] = [
     notesTi: 'ኣብ 16 ላፕቶፕ ዝተወጽአ።',
     projectId: 'laptops-2025',
   },
+  {
+    id: '2026-laptops',
+    period: '2026',
+    yearStart: 2026,
+    amountSpent: 2000,
+    notes: 'Spent on 10 laptops.',
+    notesTi: 'ኣብ 10 ላፕቶፕ ዝተወጽአ።',
+    projectId: 'laptops-2026',
+  },
 ];

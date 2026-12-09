@@ -111,5 +111,6 @@ export const projects: Project[] = [
         type: 'image',
       },
     ],
+    amountSpent: 2000,
   },
 ];
