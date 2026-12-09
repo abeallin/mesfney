@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Mail, Phone } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { PageHeader } from '@/components/shared/page-header';
 import { SectionWrapper } from '@/components/layout/section-wrapper';
 import { ContactForm } from '@/components/forms/contact-form';
@@ -9,7 +9,7 @@ import { getTranslations } from '@/lib/get-translations';
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    "Get in touch with Mesfiney's Love Foundation via email or phone.",
+    "Get in touch with Mesfiney's Love Foundation by email or through our contact form.",
 };
 
 export default async function ContactPage({
@@ -55,23 +55,6 @@ export default async function ContactPage({
                     className="mt-1 inline-block font-serif text-lg font-semibold text-foreground hover:text-brand-700"
                   >
                     {SITE.contact.email}
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 rounded-2xl border border-border bg-white p-6 shadow-2xs">
-                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-trust-50 text-trust-700">
-                  <Phone className="size-5" />
-                </div>
-                <div>
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    {t.contact.phone}
-                  </h3>
-                  <a
-                    href={`tel:${SITE.contact.phoneInternational}`}
-                    className="mt-1 inline-block font-serif text-lg font-semibold text-foreground hover:text-trust-700"
-                  >
-                    {SITE.contact.phone}
                   </a>
                 </div>
               </div>

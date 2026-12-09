@@ -35,7 +35,6 @@ export default async function LocaleLayout({
           founder: { '@type': 'Person', name: SITE.founder },
           contactPoint: {
             '@type': 'ContactPoint',
-            telephone: SITE.contact.phoneInternational,
             email: SITE.contact.email,
           },
           nonprofitStatus: 'Registered',
