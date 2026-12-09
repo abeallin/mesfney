@@ -80,6 +80,12 @@ export function Footer({ locale }: { locale: string }) {
             >
               {locale === 'ti' ? 'ናይ ልግሲ ውዕላትን ቅጥዕታትን' : 'Donation terms'}
             </Link>
+            <Link
+              href={`/${locale}/privacy`}
+              className="block py-1 text-sm text-muted-foreground transition-colors hover:text-brand-700"
+            >
+              {locale === 'ti' ? 'ምሕላው ውልቃዊ ሓበሬታ' : 'Privacy notice'}
+            </Link>
           </div>
         </div>
 

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { PageHeader } from '@/components/shared/page-header';
 import { SectionWrapper } from '@/components/layout/section-wrapper';
 import { VolunteerForm } from '@/components/forms/volunteer-form';
@@ -91,6 +92,14 @@ export default async function VolunteerPage({
                 {t.volunteer.formDesc}
               </p>
               <VolunteerForm />
+              <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+                {locale === 'ti'
+                  ? 'ሓበሬታኹም ንኽንምልሰልኩም ጥራይ ኢና ንጥቀመሉ። '
+                  : 'We only use your details to get back to you. '}
+                <Link href={`/${locale}/privacy`} className="font-medium text-trust-700 underline-offset-2 hover:underline">
+                  {locale === 'ti' ? 'ምሕላው ውልቃዊ ሓበሬታ' : 'Privacy Notice'}
+                </Link>
+              </p>
             </div>
           </div>
         </div>
