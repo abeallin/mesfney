@@ -13,8 +13,6 @@ export const SITE = {
     'https://mesfineyslove.netlify.app',
   contact: {
     email: 'mesfneylove@gmail.com',
-    phone: '0208 452 9312',
-    phoneInternational: '+44-20-8452-9312',
   },
   bank: {
     accountName: "Mesfiney's Love Fund",
