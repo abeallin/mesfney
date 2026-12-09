@@ -62,7 +62,7 @@ function sections(): Section[] {
       body: [
         'We keep the details you give us (such as your name, contact details and donation history) only to process your donation, claim Gift Aid, thank you and, if you have agreed, send you updates about our work.',
         'We never sell your information or share it with other organisations for their own use. We follow UK data protection law (the UK GDPR and the Data Protection Act 2018).',
-        'You can ask to see the information we hold about you, correct it, or ask us to delete it, by emailing us.',
+        'You can ask to see the information we hold about you, correct it, or ask us to delete it, by emailing us. Our Privacy Notice explains this in full.',
       ],
     },
     {
@@ -79,9 +79,11 @@ function sections(): Section[] {
       ],
     },
     {
-      title: 'Questions',
+      title: 'Questions and complaints',
       body: [
         `If you have any questions about these terms or your donation, email us at ${SITE.contact.email}.`,
+        'If you are unhappy with how we have handled your donation or any of our fundraising, please email us. We will acknowledge your complaint within 7 days and aim to resolve it within 28 days.',
+        'If you are still not satisfied, you can contact the Fundraising Regulator at fundraisingregulator.org.uk.',
       ],
     },
   ];

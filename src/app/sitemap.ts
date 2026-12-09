@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/events',
     '/contact',
     '/donation-terms',
+    '/privacy',
   ];
 
   return locales.flatMap((locale) =>
