@@ -74,6 +74,12 @@ export function Footer({ locale }: { locale: string }) {
             <p className="mt-1 text-sm text-muted-foreground">
               {t.Header.title}
             </p>
+            <Link
+              href={`/${locale}/donation-terms`}
+              className="mt-2 inline-block py-1 text-sm text-muted-foreground transition-colors hover:text-brand-700"
+            >
+              {locale === 'ti' ? 'ናይ ልግሲ ውዕላትን ቅጥዕታትን' : 'Donation terms'}
+            </Link>
           </div>
         </div>
 

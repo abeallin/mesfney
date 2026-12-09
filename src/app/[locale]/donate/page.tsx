@@ -181,6 +181,14 @@ export default async function DonatePage({
               <p className="mt-4 text-sm text-muted-foreground">
                 {t.donate.bankContact}
               </p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                <Link
+                  href={`/${locale}/donation-terms`}
+                  className="inline-block py-1 font-medium text-trust-700 underline-offset-2 hover:underline"
+                >
+                  {isTi ? 'ናይ ልግሲ ውዕላትን ቅጥዕታትን ኣንብቡ' : 'Read our donation terms'}
+                </Link>
+              </p>
               <div className="mt-5 border-t border-border pt-4">
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                   {t.donate.internationalTitle}

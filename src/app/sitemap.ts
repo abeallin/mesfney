@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/team',
     '/events',
     '/contact',
+    '/donation-terms',
   ];
 
   return locales.flatMap((locale) =>
