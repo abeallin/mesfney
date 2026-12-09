@@ -8,7 +8,7 @@ export function ImpactStats({ locale }: { locale: string }) {
     {
       kicker: t.home.stat1Kicker,
       label: t.home.stat1Label,
-      value: `£${Math.round(SITE.impact.totalRaised).toLocaleString('en-GB')}`,
+      value: `£${SITE.impact.totalRaised.toLocaleString('en-GB', { minimumFractionDigits: 2 })}`,
       description: t.home.stat1Desc,
     },
     {
