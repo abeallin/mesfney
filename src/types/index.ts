@@ -12,6 +12,8 @@ export interface ProjectAttachment {
   title: string;
   titleTi?: string;
   type: 'image' | 'pdf';
+  /** Original document to open from an image preview. */
+  pdfUrl?: string;
 }
 
 export interface Project {
@@ -28,7 +30,7 @@ export interface Project {
   descriptionTi?: string;
   images?: string[];
   amountSpent?: number;
-  thankYouLetter?: ProjectAttachment;
+  thankYouLetters?: ProjectAttachment[];
   videos?: ProjectVideo[];
 }
 

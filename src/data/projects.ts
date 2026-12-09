@@ -84,4 +84,33 @@ export const projects: Project[] = [
       'ንትምህርቲ ቆልዑ ኤርትራ ንምድጋፍ 16 ላፕቶፕ ተዓዲጉ።',
     amountSpent: 6208,
   },
+  {
+    id: 'laptops-2026',
+    yearStart: 2026,
+    title: 'Laptops for Blind & Visually Impaired Students',
+    titleTi: 'ላፕቶፓት ንዓይነ-ስዉራትን ድኹም ራእይ ዘለዎምን ተመሃሮ',
+    achievement: 'Delivered 10 laptops for blind and visually impaired students',
+    achievementTi: 'ንዓይነ-ስዉራትን ድኹም ራእይ ዘለዎምን ተመሃሮ 10 ላፕቶፕ ተረኪቡ',
+    description:
+      'Delivered 10 laptops in August 2026 for blind and visually impaired students at the College of Business and Social Sciences in Asmara and the College of Education and Language Studies in Adi Keih, helping them read e-books, complete coursework and sit exams independently. This brings our laptop donations to 26 (16 in 2025 and 10 in 2026).',
+    descriptionTi:
+      'ኣብ ነሓሰ 2026 ኣብ ኮሌጅ ንግድን ማሕበራዊ ሳይንስን ኣስመራን ኮሌጅ ትምህርትን ቋንቋታትን ዓዲ ቀይሕን ንዝመሃሩ ዓይነ-ስዉራትን ድኹም ራእይ ዘለዎምን ተመሃሮ 10 ላፕቶፕ ተረኪቡ። እዚ ጠቕላላ ዝሃብናዮ ላፕቶፓት 26 ይገብሮ (16 ኣብ 2025ን 10 ኣብ 2026ን)።',
+    thankYouLetters: [
+      {
+        url: '/letters/2026-college-acknowledgement.jpg',
+        pdfUrl: '/letters/2026-college-acknowledgement.pdf',
+        title: 'Thank-you letter from the College of Business and Social Sciences, Asmara',
+        titleTi: 'ናይ ምስጋና ደብዳበ ካብ ኮሌጅ ንግድን ማሕበራዊ ሳይንስን ኣስመራ',
+        type: 'image',
+      },
+      {
+        url: '/letters/2026-abraha-bahta-acknowledgement.jpg',
+        pdfUrl: '/letters/2026-abraha-bahta-acknowledgement.pdf',
+        title: 'Thank-you letter from Abraha Bahta School for the Blind, Asmara',
+        titleTi: 'ናይ ምስጋና ደብዳበ ካብ ቤት ትምህርቲ ዓይነ-ስዉራን ኣብርሃ ባሕታ ኣስመራ',
+        type: 'image',
+      },
+    ],
+    amountSpent: 2000,
+  },
 ];

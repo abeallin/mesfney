@@ -87,7 +87,7 @@ export default function OpenGraphImage() {
             color: '#ccfbf1',
           }}
         >
-          <span>£24,695+ Directly Invested</span>
+          <span>£26,694.61 Directly Invested</span>
           <span>•</span>
           <span>6 Major Projects</span>
           <span>•</span>

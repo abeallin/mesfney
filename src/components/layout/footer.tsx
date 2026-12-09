@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Heart, Mail, Phone, ExternalLink } from 'lucide-react';
+import { Heart, Mail, ExternalLink } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { SITE, NAV_LINKS, NAV_KEY_MAP } from '@/lib/constants';
 import { getTranslations } from '@/lib/get-translations';
@@ -27,7 +27,7 @@ export function Footer({ locale }: { locale: string }) {
           <div>
             <h3 className="mb-3 font-semibold text-foreground">{t.footer.quickLinks}</h3>
             <ul className="space-y-1">
-              {NAV_LINKS.map((link) => {
+              {NAV_LINKS.filter((link) => link.href !== '/contact').map((link) => {
                 const href = link.href === '/' ? `/${locale}` : `/${locale}${link.href}`;
                 return (
                   <li key={link.href}>
@@ -54,15 +54,6 @@ export function Footer({ locale }: { locale: string }) {
                   className="transition-colors hover:text-brand-700"
                 >
                   {SITE.contact.email}
-                </a>
-              </li>
-              <li className="flex items-center gap-2 py-1">
-                <Phone className="size-4 shrink-0 text-trust-600" />
-                <a
-                  href={`tel:${SITE.contact.phoneInternational}`}
-                  className="transition-colors hover:text-brand-700"
-                >
-                  {SITE.contact.phone}
                 </a>
               </li>
             </ul>

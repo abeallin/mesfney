@@ -160,25 +160,43 @@ export default async function DonatePage({
             <p className="mt-2 text-muted-foreground">
               {t.donate.bankDesc}
             </p>
-            <div className="mt-6 space-y-3 rounded-2xl border border-border bg-muted/60 p-5">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  {t.donate.accountName}
-                </p>
-                <p className="mt-1 font-serif text-lg font-semibold text-foreground">
-                  {SITE.legalName}
-                </p>
-              </div>
-              <p className="text-sm text-muted-foreground">
+            <div className="mt-6 rounded-2xl border border-border bg-muted/60 p-5">
+              <dl className="grid gap-4 sm:grid-cols-2">
+                {[
+                  { label: t.donate.accountName, value: SITE.bank.accountName, wide: true },
+                  { label: t.donate.sortCode, value: SITE.bank.sortCode },
+                  { label: t.donate.accountNumber, value: SITE.bank.accountNumber },
+                  { label: t.donate.reference, value: t.donate.referenceValue, wide: true },
+                ].map((row) => (
+                  <div key={row.label} className={row.wide ? 'sm:col-span-2' : undefined}>
+                    <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      {row.label}
+                    </dt>
+                    <dd className="mt-1 font-serif text-lg font-semibold text-foreground">
+                      {row.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-4 text-sm text-muted-foreground">
                 {t.donate.bankContact}
               </p>
+              <div className="mt-5 border-t border-border pt-4">
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  {t.donate.internationalTitle}
+                </p>
+                <dl className="mt-3 grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <dt className="text-xs text-muted-foreground">SWIFT / BIC</dt>
+                    <dd className="mt-1 font-semibold text-foreground">{SITE.bank.swift}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs text-muted-foreground">IBAN</dt>
+                    <dd className="mt-1 font-semibold text-foreground">{SITE.bank.iban}</dd>
+                  </div>
+                </dl>
+              </div>
             </div>
-            <Button asChild variant="outline" className="mt-6 rounded-xl">
-              <a href={`mailto:${SITE.contact.email}?subject=Bank%20Transfer%20Donation%20Enquiry`}>
-                {isTi ? 'ናይ ባንክ ሕሳብ ዝርዝራት ሕተት' : 'Request Sort Code & Account Details'}
-                <ArrowRight className="size-4" />
-              </a>
-            </Button>
           </div>
 
           <div className="rounded-3xl border border-border bg-white p-8 shadow-2xs">
