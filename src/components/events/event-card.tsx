@@ -11,14 +11,16 @@ interface EventCardProps {
 export function EventCard({ event, locale }: EventCardProps) {
   const t = getTranslations(locale);
   const isTi = locale === 'ti';
-  const dateFormatted = new Date(event.date).toLocaleDateString(
-    isTi ? 'ti-ER' : 'en-GB',
-    {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-    }
-  );
+  // Day month year in both languages ("21 ነሓሰ 2026"); the ti-ER locale alone gives "ነሓሰ 21, 2026".
+  const parts = new Intl.DateTimeFormat(isTi ? 'ti-ER' : 'en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).formatToParts(new Date(event.date));
+  const part = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((p) => p.type === type)?.value ?? '';
+  const dateFormatted = `${part('day')} ${part('month')} ${part('year')}`;
   const title = (isTi && event.titleTi) || event.title;
   const description = (isTi && event.descriptionTi) || event.description;
   const location = (isTi && event.locationTi) || event.location;
