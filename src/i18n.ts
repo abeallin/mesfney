@@ -7,7 +7,11 @@ i18n
   .use(initReactI18next)
   .init({
     debug: false,
+    // Start in English until Providers switches to the page's language.
+    lng: 'en',
     fallbackLng: 'en',
+    // i18next 27 treats '' as missing and would show the key; keep empty phrases empty.
+    returnEmptyString: true,
     interpolation: {
       escapeValue: false,
     },
