@@ -8,8 +8,9 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "jsx": "preserve",
-    "isolatedModules": true
+    "isolatedModules": true,
+    "resolveJsonModule": true
   },
-  "include": ["**/*.ts", "**/*.tsx"],
+  "include": ["**/*.ts", "**/*.tsx", "../messages/en.json"],
   "exclude": ["node_modules", "dist"]
 }

@@ -56,7 +56,12 @@
     "stat3Desc": "Hospital playrooms, playgrounds, assistive aid & school laptops",
     "stat4Kicker": "Long-Term Commitment",
     "stat4Label": "Years of Service",
-    "stat4Desc": "Serving communities since 2010 under Charity No. 1139089"
+    "stat4Desc": "Serving communities since 2010 under Charity No. 1139089",
+    "featuredKicker": "Proven Track Record",
+    "featuredTitle": "Selected Projects in Eritrea",
+    "featuredSubtitle": "From hospital playrooms to educational laptops for children with special needs.",
+    "featuredExplore": "Explore Full Timeline",
+    "featuredSpent": "Direct Grant"
   },
   "about": {
     "pageTitle": "Our Story",
@@ -93,7 +98,9 @@
     "financialSummary": "Financial Summary",
     "totalRaisedSpent": "Total Raised & Spent",
     "withPartner": "with",
-    "spent": "spent"
+    "spent": "spent",
+    "openLetter": "Open full letter",
+    "videoTranscript": "Video Transcript (Tigrinya / English)"
   },
   "contact": {
     "pageTitle": "Contact Us",
@@ -103,7 +110,8 @@
     "email": "Email",
     "phone": "Phone",
     "address": "Address",
-    "sendMessage": "Send Us a Message"
+    "sendMessage": "Send Us a Message",
+    "directKicker": "Direct Enquiries"
   },
   "contactForm": {
     "nameLabel": "Name *",
@@ -143,7 +151,22 @@
     "memberBenefit4": "Be part of a community making a real difference",
     "regularGivingTitle": "Want to Set Up Regular Giving?",
     "regularGivingDesc": "Contact us to set up a standing order or discuss the best way to support our work.",
-    "getInTouch": "Get in Touch"
+    "getInTouch": "Get in Touch",
+    "tier1Title": "Sensory & Play Materials",
+    "tier1Desc": "Provides educational games, books, and sensory play items for children in Eritrea.",
+    "tier2Title": "Assistive & Comfort Aid",
+    "tier2Desc": "Funds walking sticks, warm blankets, and essential equipment for boarding schools.",
+    "tier3Title": "Sponsor a School Laptop",
+    "tier3Desc": "Covers the full cost of one educational laptop, based on our 2025 16-laptop rollout.",
+    "impactKicker": "Tangible Impact",
+    "impactTitle": "What Your Generosity Makes Possible",
+    "pledge": "Pledge {{amount}}",
+    "readTerms": "Read our donation terms",
+    "communityBadge": "Community",
+    "giftAidBadge": "UK Gift Aid Eligible (+25%)",
+    "giftAidTitle": "Boost Your Donation by 25% at No Extra Cost",
+    "giftAidDesc": "As a registered UK charity (#1139089), Mesfiney's Love Foundation can reclaim 25p of Gift Aid for every £1 you donate if you are a UK taxpayer. Ask us for a Gift Aid declaration when making your gift.",
+    "verifyCharity": "Verify Charity #1139089"
   },
   "events": {
     "pageTitle": "Events",
@@ -231,5 +254,14 @@
     "notFoundTitle": "Page Not Found",
     "notFoundDesc": "Sorry, we couldn't find the page you're looking for. It might have been moved or doesn't exist.",
     "backToHome": "Back to Home"
+  },
+  "legal": {
+    "lastUpdated": "Last updated",
+    "backToDonate": "← Back to Donate",
+    "readDonationTerms": "Read our donation terms",
+    "formNote": "We only use your details to get back to you.",
+    "privacyNotice": "Privacy Notice",
+    "footerTerms": "Donation terms",
+    "footerPrivacy": "Privacy notice"
   }
 }

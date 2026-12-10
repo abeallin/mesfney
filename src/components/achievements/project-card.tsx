@@ -100,7 +100,7 @@ export function ProjectCard({ project, locale, accent = 'brand' }: ProjectCardPr
                   rel="noopener noreferrer"
                   className="mt-2 inline-block py-1 text-xs font-medium text-trust-700 hover:underline"
                 >
-                  {isTi ? 'ምሉእ ሰነድ ክፈት' : 'Open full letter'}
+                  {t.achievements.openLetter}
                 </a>
               </div>
             );
@@ -128,7 +128,7 @@ export function ProjectCard({ project, locale, accent = 'brand' }: ProjectCardPr
               {(video.transcriptTi || video.transcriptEn) && (
                 <details className="mt-3 rounded-xl border bg-white p-3 text-sm text-muted-foreground">
                   <summary className="cursor-pointer font-medium text-foreground">
-                    {isTi ? 'ጽሑፍ ቪድዮ (ትግርኛ)' : 'Video Transcript (Tigrinya / English)'}
+                    {t.achievements.videoTranscript}
                   </summary>
                   <div className="mt-2 space-y-2 whitespace-pre-line">
                     {video.transcriptTi && <p>{video.transcriptTi}</p>}

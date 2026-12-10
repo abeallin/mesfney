@@ -56,7 +56,12 @@
     "stat3Desc": "ናይ ሆስፒታል መጻወቲ ክፍልታት፡ ናውቲ ሓገዝን ናይ ትምህርቲ ላፕቶፓትን",
     "stat4Kicker": "ነዊሕ ግዜ ተወፋይነት",
     "stat4Label": "ዓመታት ኣገልግሎት",
-    "stat4Desc": "ካብ 2010 ጀሚሩ ብቑጽሪ ግብረ-ሰናይ 1139089 ማሕበረሰብ ምግልጋል"
+    "stat4Desc": "ካብ 2010 ጀሚሩ ብቑጽሪ ግብረ-ሰናይ 1139089 ማሕበረሰብ ምግልጋል",
+    "featuredKicker": "ዓወታትና",
+    "featuredTitle": "ዝተዓወትናዮም ፕሮጀክትታት",
+    "featuredSubtitle": "ካብ 2010 ጀሚሩ ኣብ ኤርትራ ዝተሰርሑ ቀንዲ ስራሓትና",
+    "featuredExplore": "ኩሉ ታሪኽ ርአ",
+    "featuredSpent": "ዝተወጽአ ገንዘብ"
   },
   "about": {
     "pageTitle": "ዛንታና",
@@ -93,7 +98,9 @@
     "financialSummary": "ናይ ገንዘብ ጸብጻብ",
     "totalRaisedSpent": "ጠቕላላ ዝተኣከበን ዝተወጽአን",
     "withPartner": "ምስ",
-    "spent": "ተወጺኡ"
+    "spent": "ተወጺኡ",
+    "openLetter": "ምሉእ ሰነድ ክፈት",
+    "videoTranscript": "ጽሑፍ ቪድዮ (ትግርኛ)"
   },
   "contact": {
     "pageTitle": "ርኸቡና",
@@ -103,7 +110,8 @@
     "email": "ኢመይል",
     "phone": "ስልኪ",
     "address": "ኣድራሻ",
-    "sendMessage": "መልእኽቲ ስደዱልና"
+    "sendMessage": "መልእኽቲ ስደዱልና",
+    "directKicker": "ቀጥታዊ ርክብ"
   },
   "contactForm": {
     "nameLabel": "ስም *",
@@ -143,7 +151,22 @@
     "memberBenefit4": "ኣካል ማሕበረሰብ ሓቀኛ ለውጢ ዝገብር ኩኑ",
     "regularGivingTitle": "ቀጻሊ ምልጋስ ክትገብሩ ትደልዩ?",
     "regularGivingDesc": "ቀዋሚ ትእዛዝ ንምቕማጥ ወይ ዝበለጸ ኣገባብ ደገፍ ንምዝርራብ ርኸቡና።",
-    "getInTouch": "ርኸቡና"
+    "getInTouch": "ርኸቡና",
+    "tier1Title": "ናይ ጸወታን ትምህርትን መሳርሒ",
+    "tier1Desc": "ንፍሉይ ድሌት ዘለዎም ቆልዑ መጻወትን መምሃርን ይድግፍ።",
+    "tier2Title": "ኣገደስቲ ናይ ሓገዝ ኣቕሓ",
+    "tier2Desc": "በትሪ ምስጓም፡ ኮቦርታታትን መዓልታዊ ናውትን ይቕርብ።",
+    "tier3Title": "ሓንቲ ናይ ትምህርቲ ላፕቶፕ",
+    "tier3Desc": "ንተመሃሮ ሓንቲ ምሉእ ላፕቶፕ ይሽፍን (ከም ናይ 2025 ፕሮጀክትና)።",
+    "impactKicker": "ጽልዋ ልግስኹም",
+    "impactTitle": "ልግስኹም እንታይ ይገብር",
+    "pledge": "በዚ መጠን ልገስ",
+    "readTerms": "ናይ ልግሲ ውዕላትን ቅጥዕታትን ኣንብቡ",
+    "communityBadge": "ማሕበረሰብ",
+    "giftAidBadge": "ናይ ዓዲ እንግሊዝ ግብሪ ሓገዝ (Gift Aid)",
+    "giftAidTitle": "ኣብ ዓዲ እንግሊዝ ግብሪ ትኸፍሉ እንተ ኾይንኩም፡ ልግስኹም ብ25% ይውስኽ",
+    "giftAidDesc": "ከም ኣብ ዓዲ እንግሊዝ ዝተመዝገበ ግብረ-ሰናይ (ቁጽሪ 1139089)፡ ንነፍሲ ወከፍ እትልግስዎ £1 ተወሳኺ 25p ካብ መንግስቲ ክንሓትት ንኽእል ኢና።",
+    "verifyCharity": "ምዝገባ ግብረ-ሰናይ ርአ"
   },
   "events": {
     "pageTitle": "ፍጻመታት",
@@ -231,5 +254,14 @@
     "notFoundTitle": "ገጽ ኣይተረኽበን",
     "notFoundDesc": "ይቕሬታ፡ እትደልይዎ ዘለኹም ገጽ ክንረኽቦ ኣይከኣልናን።",
     "backToHome": "ናብ መበገሲ ገጽ ተመለስ"
+  },
+  "legal": {
+    "lastUpdated": "ናይ መወዳእታ ምምሕያሽ",
+    "backToDonate": "← ናብ ገጽ ልግሲ ተመለሱ",
+    "readDonationTerms": "ናይ ልግሲ ውዕላትን ቅጥዕታትን",
+    "formNote": "ሓበሬታኹም ንኽንምልሰልኩም ጥራይ ኢና ንጥቀመሉ።",
+    "privacyNotice": "ምሕላው ውልቃዊ ሓበሬታ",
+    "footerTerms": "ናይ ልግሲ ውዕላትን ቅጥዕታትን",
+    "footerPrivacy": "ምሕላው ውልቃዊ ሓበሬታ"
   }
 }

@@ -33,7 +33,7 @@ export default async function ContactPage({
           {/* Contact Details */}
           <div className="lg:col-span-5">
             <p className="text-xs font-semibold uppercase tracking-widest text-brand-700">
-              {locale === 'ti' ? 'ቀጥታዊ ርክብ' : 'Direct Enquiries'}
+              {t.contact.directKicker}
             </p>
             <h2 className="mt-2 font-serif text-3xl font-semibold text-foreground">
               {t.contact.getInTouch}
@@ -70,11 +70,9 @@ export default async function ContactPage({
               </h2>
               <ContactForm />
               <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-                {locale === 'ti'
-                  ? 'ሓበሬታኹም ንኽንምልሰልኩም ጥራይ ኢና ንጥቀመሉ። '
-                  : 'We only use your details to get back to you. '}
+                {t.legal.formNote}{' '}
                 <Link href={`/${locale}/privacy`} className="font-medium text-trust-700 underline-offset-2 hover:underline">
-                  {locale === 'ti' ? 'ምሕላው ውልቃዊ ሓበሬታ' : 'Privacy Notice'}
+                  {t.legal.privacyNotice}
                 </Link>
               </p>
             </div>

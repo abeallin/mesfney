@@ -14,7 +14,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: 'Events',
   description:
-    'Upcoming fundraising events and activities from the Mesfney Love Foundation.',
+    "Upcoming fundraising events and activities from Mesfiney's Love Foundation.",
 };
 
 export default async function EventsPage({
