@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Home } from 'lucide-react';
+import { House } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { useLocale } from '@/hooks/use-locale';
@@ -20,7 +20,7 @@ export default function NotFound() {
       </p>
       <Button asChild className="mt-8">
         <Link href={`/${locale}`}>
-          <Home className="size-4" />
+          <House className="size-4" />
           {t('common.backToHome')}
         </Link>
       </Button>

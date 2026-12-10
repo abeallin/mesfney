@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Local Netlify folder
 .netlify
+
+# The charity's own documents (constitution, logo artwork): kept locally, never published
+/Docs/
