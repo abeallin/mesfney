@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Landmark, Mail, CheckCircle2, ArrowRight, Sparkles, ExternalLink } from 'lucide-react';
+import { Landmark, Mail, CircleCheck, ArrowRight, Sparkles, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PageHeader } from '@/components/shared/page-header';
 import { SectionWrapper } from '@/components/layout/section-wrapper';
@@ -213,7 +213,7 @@ export default async function DonatePage({
             <ul className="mt-6 space-y-3 text-sm text-foreground">
               {memberBenefits.map((benefit) => (
                 <li key={benefit} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-trust-600" />
+                  <CircleCheck className="mt-0.5 size-4 shrink-0 text-trust-600" />
                   <span>{benefit}</span>
                 </li>
               ))}
