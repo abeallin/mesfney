@@ -42,9 +42,12 @@ export function TeamMemberCard({ member, locale, featured = false }: TeamMemberC
   };
 
   const isTi = locale === 'ti';
-  const displayTitle = member.title
-    ? titleLabels[member.title] || (isTi && member.titleTi) || member.title
-    : roleLabels[member.role] || t.team.roleVolunteer;
+  // A special title shows instead of the role. On the Tigrinya page it needs its own
+  // translation (titleTi); without one the translated role is shown.
+  const roleLabel = roleLabels[member.role] || t.team.roleVolunteer;
+  const displayTitle =
+    (member.title && titleLabels[member.title]) ||
+    (isTi ? member.titleTi || roleLabel : member.title || roleLabel);
   const displayName = (locale === 'ti' && member.nameTi) || member.name;
 
   if (featured) {
