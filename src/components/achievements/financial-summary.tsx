@@ -1,32 +1,30 @@
-import { financialRecords } from '@/data/financials';
+import { getSpending, getTotalSpent } from '@/lib/content';
 import { getTranslations } from '@/lib/get-translations';
 
 interface FinancialSummaryProps {
   locale: string;
 }
 
-export function FinancialSummary({ locale }: FinancialSummaryProps) {
+export async function FinancialSummary({ locale }: FinancialSummaryProps) {
   const t = getTranslations(locale);
   const isTi = locale === 'ti';
-  const totalRecord = financialRecords.find((r) => r.id === 'total');
-  const lineItems = financialRecords.filter((r) => r.id !== 'total');
-  const totalAmount = totalRecord?.amountSpent || 26694.61;
+  const [lineItems, totalAmount] = await Promise.all([getSpending(), getTotalSpent()]);
+  const pounds = (n: number) =>
+    n.toLocaleString('en-GB', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
 
   return (
     <div className="overflow-hidden rounded-3xl border border-border bg-white shadow-xs lg:sticky lg:top-24">
-      {totalRecord && (
-        <div className="bg-trust-950 p-7 text-white">
-          <p className="text-xs font-semibold uppercase tracking-widest text-brand-300">
-            {t.achievements.financialSummary}
-          </p>
-          <p className="mt-1 text-xs text-trust-200">
-            {t.achievements.totalRaisedSpent}
-          </p>
-          <p className="mt-3 font-serif text-4xl font-semibold tracking-tight text-white">
-            £{totalRecord.amountSpent.toLocaleString('en-GB')}
-          </p>
-        </div>
-      )}
+      <div className="bg-trust-950 p-7 text-white">
+        <p className="text-xs font-semibold uppercase tracking-widest text-brand-300">
+          {t.achievements.financialSummary}
+        </p>
+        <p className="mt-1 text-xs text-trust-200">
+          {t.achievements.totalRaisedSpent}
+        </p>
+        <p className="mt-3 font-serif text-4xl font-semibold tracking-tight text-white">
+          £{totalAmount.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+        </p>
+      </div>
 
       <div className="space-y-5 p-6 sm:p-7">
         {lineItems.map((record, idx) => {
@@ -47,7 +45,7 @@ export function FinancialSummary({ locale }: FinancialSummaryProps) {
                   </p>
                 </div>
                 <p className="shrink-0 font-serif text-base font-semibold text-foreground">
-                  £{record.amountSpent.toLocaleString('en-GB')}
+                  £{pounds(record.amountSpent)}
                 </p>
               </div>
               <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">

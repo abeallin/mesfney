@@ -1,4 +1,4 @@
-import { teamMembers } from '@/data/team';
+import { getTeam } from '@/lib/content';
 import { getTranslations } from '@/lib/get-translations';
 import { TeamMemberCard } from './team-member-card';
 
@@ -6,11 +6,10 @@ interface TeamGridProps {
   locale: string;
 }
 
-export function TeamGrid({ locale }: TeamGridProps) {
+export async function TeamGrid({ locale }: TeamGridProps) {
   const t = getTranslations(locale);
-  const currentMembers = teamMembers
-    .filter((m) => m.isCurrent)
-    .sort((a, b) => a.order - b.order);
+  // Already only people shown on the website, in page order.
+  const currentMembers = await getTeam();
 
   const leaders = currentMembers.filter((m) => m.role === 'chair' || m.isFounder);
   const committee = currentMembers.filter((m) => !(m.role === 'chair' || m.isFounder));

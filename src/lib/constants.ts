@@ -22,10 +22,8 @@ export const SITE = {
     iban: 'GB74 BUKB 2069 1540 8551 70',
   },
   impact: {
-    totalRaised: 26694.61,
     kidsHelped: 20,
     yearsSinceFoundation: new Date().getFullYear() - 2010,
-    projectCount: 6,
   },
 } as const;
 

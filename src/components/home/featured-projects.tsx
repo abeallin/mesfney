@@ -3,16 +3,12 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { SectionWrapper } from '@/components/layout/section-wrapper';
-import { projects } from '@/data/projects';
+import { getProjects } from '@/lib/content';
 
-export function FeaturedProjects({ locale }: { locale: string }) {
+export async function FeaturedProjects({ locale }: { locale: string }) {
   const isTi = locale === 'ti';
-  const featuredIds = new Set([
-    'orota-playroom-2010',
-    'abraha-bahter-2017',
-    'laptops-2025',
-  ]);
-  const highlighted = projects.filter((p) => featuredIds.has(p.id));
+  // The grid has three columns: the first three projects marked for the home page.
+  const highlighted = (await getProjects()).filter((p) => p.featured).slice(0, 3);
 
   return (
     <SectionWrapper>

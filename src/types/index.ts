@@ -29,7 +29,10 @@ export interface Project {
   description?: string;
   descriptionTi?: string;
   images?: string[];
+  /** Added up from the spending entries linked to it (src/lib/content.ts). */
   amountSpent?: number;
+  /** One of the three projects on the home page. */
+  featured?: boolean;
   thankYouLetters?: ProjectAttachment[];
   videos?: ProjectVideo[];
 }
@@ -40,6 +43,8 @@ export interface TeamMember {
   nameTi?: string;
   role: TeamRole;
   title?: string;
+  /** Tigrinya for a title the site has no translation for. */
+  titleTi?: string;
   isCurrent: boolean;
   isFounder: boolean;
   photo?: string;

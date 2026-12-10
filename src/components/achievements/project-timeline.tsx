@@ -1,11 +1,12 @@
-import { projects } from '@/data/projects';
+import { getProjects } from '@/lib/content';
 import { ProjectCard } from './project-card';
 
 interface ProjectTimelineProps {
   locale: string;
 }
 
-export function ProjectTimeline({ locale }: ProjectTimelineProps) {
+export async function ProjectTimeline({ locale }: ProjectTimelineProps) {
+  const projects = await getProjects();
   return (
     <div className="relative">
       {/* Vertical gradient line */}

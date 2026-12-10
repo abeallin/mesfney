@@ -41,17 +41,29 @@ export function TeamMemberCard({ member, locale, featured = false }: TeamMemberC
     'Co-Chair': t.team.roleCoChair,
   };
 
+  const isTi = locale === 'ti';
   const displayTitle = member.title
-    ? titleLabels[member.title] || roleLabels[member.role] || member.title
+    ? titleLabels[member.title] || (isTi && member.titleTi) || member.title
     : roleLabels[member.role] || t.team.roleVolunteer;
   const displayName = (locale === 'ti' && member.nameTi) || member.name;
 
   if (featured) {
     return (
       <div className="flex items-center gap-5 rounded-3xl border border-border bg-white p-6 shadow-xs sm:p-8">
-        <div className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-trust-950 font-serif text-xl font-semibold text-brand-300 sm:size-20 sm:text-2xl">
-          {getInitials(member.name)}
-        </div>
+        {member.photo ? (
+          // eslint-disable-next-line @next/next/no-img-element -- Sanity's CDN already sizes it
+          <img
+            src={member.photo}
+            alt=""
+            width={80}
+            height={80}
+            className="size-16 shrink-0 rounded-2xl object-cover sm:size-20"
+          />
+        ) : (
+          <div className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-trust-950 font-serif text-xl font-semibold text-brand-300 sm:size-20 sm:text-2xl">
+            {getInitials(member.name)}
+          </div>
+        )}
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="outline" className={roleColors[member.role] || ''}>
@@ -74,9 +86,20 @@ export function TeamMemberCard({ member, locale, featured = false }: TeamMemberC
 
   return (
     <div className="flex items-center gap-4 rounded-2xl border border-border bg-white p-5 shadow-2xs transition-all hover:shadow-sm">
-      <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-muted font-serif text-base font-semibold text-foreground">
-        {getInitials(member.name)}
-      </div>
+      {member.photo ? (
+        // eslint-disable-next-line @next/next/no-img-element -- Sanity's CDN already sizes it
+        <img
+          src={member.photo}
+          alt=""
+          width={48}
+          height={48}
+          className="size-12 shrink-0 rounded-xl object-cover"
+        />
+      ) : (
+        <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-muted font-serif text-base font-semibold text-foreground">
+          {getInitials(member.name)}
+        </div>
+      )}
       <div>
         <h3 className="font-serif text-lg font-semibold text-foreground">
           {displayName}

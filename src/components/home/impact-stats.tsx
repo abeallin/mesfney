@@ -1,14 +1,16 @@
 import { SITE } from '@/lib/constants';
+import { getProjects, getTotalSpent } from '@/lib/content';
 import { getTranslations } from '@/lib/get-translations';
 
-export function ImpactStats({ locale }: { locale: string }) {
+export async function ImpactStats({ locale }: { locale: string }) {
   const t = getTranslations(locale);
+  const [totalSpent, projects] = await Promise.all([getTotalSpent(), getProjects()]);
 
   const stats = [
     {
       kicker: t.home.stat1Kicker,
       label: t.home.stat1Label,
-      value: `£${SITE.impact.totalRaised.toLocaleString('en-GB', { minimumFractionDigits: 2 })}`,
+      value: `£${totalSpent.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
       description: t.home.stat1Desc,
     },
     {
@@ -20,7 +22,7 @@ export function ImpactStats({ locale }: { locale: string }) {
     {
       kicker: t.home.stat3Kicker,
       label: t.home.stat3Label,
-      value: String(SITE.impact.projectCount),
+      value: String(projects.length),
       description: t.home.stat3Desc,
     },
     {

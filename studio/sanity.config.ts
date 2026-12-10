@@ -1,6 +1,19 @@
 import { defineConfig } from 'sanity';
-import { structureTool } from 'sanity/structure';
+import { structureTool, type StructureBuilder } from 'sanity/structure';
 import { schemaTypes } from './schemaTypes';
+
+// One menu entry per kind of content, each list in the order the website shows it.
+const list = (
+  S: StructureBuilder,
+  type: string,
+  title: string,
+  field: string,
+  direction: 'asc' | 'desc',
+) =>
+  S.listItem()
+    .title(title)
+    .schemaType(type)
+    .child(S.documentTypeList(type).title(title).defaultOrdering([{ field, direction }]));
 
 export default defineConfig({
   name: 'default',
@@ -14,14 +27,10 @@ export default defineConfig({
         S.list()
           .title('Website')
           .items([
-            S.listItem()
-              .title('Events')
-              .schemaType('event')
-              .child(
-                S.documentTypeList('event')
-                  .title('Events')
-                  .defaultOrdering([{ field: 'date', direction: 'desc' }]),
-              ),
+            list(S, 'event', 'Events', 'date', 'desc'),
+            list(S, 'project', 'Projects', 'yearStart', 'asc'),
+            list(S, 'spending', 'Money spent', 'year', 'asc'),
+            list(S, 'teamMember', 'Team', 'order', 'asc'),
           ]),
     }),
   ],
