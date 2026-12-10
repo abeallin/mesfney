@@ -153,7 +153,14 @@
     "past": "Past Events",
     "upcomingBadge": "Upcoming",
     "thankYouTitle": "Thank You to Our Supporters",
-    "thankYouDesc": "A heartfelt thank you to all our donors and volunteers who make our events and mission possible. Your generosity transforms lives."
+    "thankYouDesc": "A heartfelt thank you to all our donors and volunteers who make our events and mission possible. Your generosity transforms lives.",
+    "pastBadge": "Past",
+    "moreDetails": "More details",
+    "backToEvents": "All events",
+    "shareTitle": "Share this event",
+    "share": "Share",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied"
   },
   "team": {
     "pageTitle": "Meet Our Team",

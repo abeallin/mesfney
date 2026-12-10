@@ -1169,3 +1169,19 @@ export const SITE = {
 ---
 
 *This document should be read alongside [REQUIREMENTS.md](./REQUIREMENTS.md) which contains all content, data, and outstanding action items.*
+
+## Editing events (Sanity)
+
+Trustees add and change events at https://mesfiney.sanity.studio (Sanity project
+`kq4yqvv7`, dataset `production`, free plan). The Studio is its own app in `studio/`;
+the website only reads published events through Sanity's CDN (`src/lib/events.ts`).
+
+- Edits show on the site within 5 minutes (`revalidate = 300` on the event pages): no rebuild.
+- Upcoming or past is worked out from the dates.
+- Each event has its own page, `/[locale]/events/[slug]`, with share buttons and a
+  preview image for shared links (`opengraph-image.tsx`).
+- `src/data/events.ts` is still read as well, as a fallback.
+- The free dataset is public: put nothing private in Sanity.
+
+Studio work: `cd studio && npm install && npm run dev` (http://localhost:3333);
+publish changes to the hosted Studio with `npm run deploy` (needs `npx sanity login`).

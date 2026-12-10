@@ -4,9 +4,12 @@ import { PageHeader } from '@/components/shared/page-header';
 import { SectionWrapper } from '@/components/layout/section-wrapper';
 import { EventCard } from '@/components/events/event-card';
 import { JsonLd } from '@/components/shared/json-ld';
-import { events } from '@/data/events';
+import { getEvents } from '@/lib/events';
 import { SITE } from '@/lib/constants';
 import { getTranslations } from '@/lib/get-translations';
+
+// Picks up trustees' edits in Sanity without a rebuild (see src/lib/events.ts).
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: 'Events',
@@ -21,6 +24,7 @@ export default async function EventsPage({
 }) {
   const { locale } = await params;
   const t = getTranslations(locale);
+  const events = await getEvents();
   const upcomingEvents = events.filter((e) => e.status === 'upcoming');
   const pastEvents = events.filter((e) => e.status === 'past');
 
@@ -33,6 +37,8 @@ export default async function EventsPage({
             '@context': 'https://schema.org',
             '@type': 'Event',
             name: event.title,
+            url: `${SITE.url}/${locale}/events/${event.slug}`,
+            ...(event.imageUrl && { image: event.imageUrl }),
             startDate: event.date,
             ...(event.endDate && { endDate: event.endDate }),
             ...(event.location && {

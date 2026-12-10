@@ -63,6 +63,10 @@ export interface FinancialRecord {
 
 export interface MLFEvent {
   id: string;
+  /** End of the event's own page link: /events/<slug>. */
+  slug: string;
+  imageUrl?: string;
+  imageAlt?: string;
   title: string;
   titleTi?: string;
   date: string;
@@ -71,7 +75,8 @@ export interface MLFEvent {
   locationTi?: string;
   description: string;
   descriptionTi?: string;
-  status: 'upcoming' | 'ongoing' | 'past';
+  /** Worked out from the dates when events are loaded (src/lib/events.ts). */
+  status: 'upcoming' | 'past';
 }
 
 export interface ContactFormData {
