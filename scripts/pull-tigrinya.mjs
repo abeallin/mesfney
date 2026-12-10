@@ -21,7 +21,8 @@ async function main() {
   const ti = JSON.parse(raw);
 
   const query = encodeURIComponent('*[_id == "website-text-ti"][0]');
-  const url = `https://${PROJECT}.apicdn.sanity.io/v2026-12-01/data/query/${DATASET}?query=${query}&perspective=published`;
+  // The live API, not the CDN: a build right after publishing must not get a cached copy.
+  const url = `https://${PROJECT}.api.sanity.io/v2026-12-01/data/query/${DATASET}?query=${query}&perspective=published`;
 
   let doc;
   try {
