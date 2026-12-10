@@ -1170,7 +1170,16 @@ export const SITE = {
 
 *This document should be read alongside [REQUIREMENTS.md](./REQUIREMENTS.md) which contains all content, data, and outstanding action items.*
 
-## Editing events (Sanity)
+## Editing content (Sanity)
+
+Editable in the Studio: events, projects, money spent and team. Projects, money spent and
+team are loaded by `src/lib/content.ts`; each falls back to its file in `src/data/` until it
+has entries in Sanity. The total raised and each project's amount are added up from Money
+spent. `studio/scripts/export-current-content.mjs` copies the files into Sanity.
+
+Bank details, legal pages and page text stay in code on purpose.
+
+### Events
 
 Trustees add and change events at https://mesfiney.sanity.studio (Sanity project
 `kq4yqvv7`, dataset `production`, free plan). The Studio is its own app in `studio/`;

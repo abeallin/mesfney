@@ -11,6 +11,9 @@ export const metadata: Metadata = {
     'Over 15 years of supporting sick children in Eritrea. See our project timeline and financial impact.',
 };
 
+// Picks up edits made in Sanity within 5 minutes (src/lib/content.ts).
+export const revalidate = 300;
+
 export default async function AchievementsPage({
   params,
 }: {

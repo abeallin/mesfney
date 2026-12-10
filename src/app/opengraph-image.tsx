@@ -1,4 +1,7 @@
 import { ImageResponse } from 'next/og';
+import { getProjects, getTotalSpent } from '@/lib/content';
+
+export const revalidate = 300;
 
 export const alt = "Mesfiney's Love Foundation | Supporting Children with Special Needs in Eritrea";
 export const size = {
@@ -7,7 +10,9 @@ export const size = {
 };
 export const contentType = 'image/png';
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const [totalSpent, projects] = await Promise.all([getTotalSpent(), getProjects()]);
+  const total = totalSpent.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   return new ImageResponse(
     (
       <div
@@ -87,9 +92,9 @@ export default function OpenGraphImage() {
             color: '#ccfbf1',
           }}
         >
-          <span>£26,694.61 Directly Invested</span>
+          <span>£{total} Directly Invested</span>
           <span>•</span>
-          <span>6 Major Projects</span>
+          <span>{projects.length} Major Projects</span>
           <span>•</span>
           <span>100% Volunteer-Led</span>
         </div>

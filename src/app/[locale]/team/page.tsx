@@ -13,6 +13,9 @@ export const metadata: Metadata = {
     "Meet the dedicated trustees and volunteers who make Mesfiney's Love Foundation possible.",
 };
 
+// Picks up edits made in Sanity within 5 minutes (src/lib/content.ts).
+export const revalidate = 300;
+
 export default async function TeamPage({
   params,
 }: {

@@ -1,16 +1,8 @@
 import type { FinancialRecord } from '@/types';
 
+// Fallback for Sanity's "Money spent" entries. The total raised and spent is
+// worked out by adding these up (getTotalSpent in src/lib/content.ts).
 export const financialRecords: FinancialRecord[] = [
-  {
-    id: 'total',
-    period: 'Total Raised & Spent',
-    periodTi: 'ጠቕላላ ዝተኣከበን ዝተወጽአን',
-    yearStart: 2008,
-    yearEnd: 2026,
-    amountSpent: 26694.61,
-    notes: 'Headline figure - total funds raised and spent since founding.',
-    notesTi: 'ካብ ምምስራት ጀሚሩ ጠቕላላ ዝተኣከበን ዝተወጽአን ገንዘብ።',
-  },
   {
     id: '2010-orota',
     period: '2010',
@@ -38,6 +30,7 @@ export const financialRecords: FinancialRecord[] = [
     amountSpent: 1000,
     notes: 'Wheelchair for autism kids during COVID (tin collection).',
     notesTi: 'ኣብ እዋን ኮቪድ ንኣውቲዝም ቆልዑ ዊልቸር (ምእካብ ቆርቆሮ)።',
+    projectId: 'wheelchair-autism-2021',
   },
   {
     id: '2025-laptops',

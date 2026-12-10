@@ -1,8 +1,10 @@
 import type { Project } from '@/types';
 
-export const projects: Project[] = [
+// Fallback for Sanity's Projects. Amounts come from src/data/financials.ts.
+export const projects: Omit<Project, 'amountSpent'>[] = [
   {
     id: 'orota-playroom-2010',
+    featured: true,
     yearStart: 2010,
     title: 'Inside Playroom at Orota Hospital',
     titleTi: 'ኣብ ሆስፒታል ኦሮታ ናይ ውሽጢ ክፍሊ ጸወታ',
@@ -12,7 +14,6 @@ export const projects: Project[] = [
       'Constructed an indoor playroom at Orota Hospital to give sick children a space for play and healing.',
     descriptionTi:
       'ንሕሙማት ቆልዑ ናይ ጸወታን ምሕዋይን ቦታ ንምሃብ ኣብ ሆስፒታል ኦሮታ ናይ ውሽጢ ክፍሊ ጸወታ ተሃኒጹ።',
-    amountSpent: 2338.25,
   },
   {
     id: 'era-playground-2013',
@@ -30,6 +31,7 @@ export const projects: Project[] = [
   },
   {
     id: 'abraha-bahter-2017',
+    featured: true,
     yearStart: 2017,
     yearEnd: 2024,
     title: 'Deaf Children Support',
@@ -44,7 +46,6 @@ export const projects: Project[] = [
       'Long-term partnership with Abraha Bahter and Era to support deaf children with essential items including walking sticks, blankets, and televisions.',
     descriptionTi:
       'ምስ ኣብርሃ ባሕተርን Eraን ነዊሕ ግዜ ብምትሕብባር ንጽሙማን ቆልዑ በትሪ ምስጓም፡ ኮቦርታታትን ቲቪታትን ሓዊሱ ኣገደስቲ ኣቕሓ ምድጋፍ።',
-    amountSpent: 15148.36,
   },
   {
     id: 'wheelchair-autism-2021',
@@ -57,7 +58,6 @@ export const projects: Project[] = [
       'Funded a specialised wheelchair for children with autism during the COVID-19 pandemic through community charity tin collections.',
     descriptionTi:
       'ኣብ እዋን ለበዳ ኮቪድ-19 ብምእካብ ናይ ግብረ-ሰናይ ቆርቆሮ ኣብ ኤርትራ ንኣውቲዝም ዘለዎም ቆልዑ ዊልቸር ተዓዲጉ።',
-    amountSpent: 1000,
   },
   {
     id: 'boarding-school-2024',
@@ -73,6 +73,7 @@ export const projects: Project[] = [
   },
   {
     id: 'laptops-2025',
+    featured: true,
     yearStart: 2025,
     title: 'Kids Support - Laptops',
     titleTi: 'ደገፍ ቆልዑ - ላፕቶፓት',
@@ -82,7 +83,6 @@ export const projects: Project[] = [
       'Purchased 16 laptops to support the education of children in Eritrea.',
     descriptionTi:
       'ንትምህርቲ ቆልዑ ኤርትራ ንምድጋፍ 16 ላፕቶፕ ተዓዲጉ።',
-    amountSpent: 6208,
   },
   {
     id: 'laptops-2026',
@@ -111,6 +111,5 @@ export const projects: Project[] = [
         type: 'image',
       },
     ],
-    amountSpent: 2000,
   },
 ];
