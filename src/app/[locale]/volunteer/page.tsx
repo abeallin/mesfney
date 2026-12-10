@@ -93,11 +93,9 @@ export default async function VolunteerPage({
               </p>
               <VolunteerForm />
               <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-                {locale === 'ti'
-                  ? 'ሓበሬታኹም ንኽንምልሰልኩም ጥራይ ኢና ንጥቀመሉ። '
-                  : 'We only use your details to get back to you. '}
+                {t.legal.formNote}{' '}
                 <Link href={`/${locale}/privacy`} className="font-medium text-trust-700 underline-offset-2 hover:underline">
-                  {locale === 'ti' ? 'ምሕላው ውልቃዊ ሓበሬታ' : 'Privacy Notice'}
+                  {t.legal.privacyNotice}
                 </Link>
               </p>
             </div>

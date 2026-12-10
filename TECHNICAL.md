@@ -1177,7 +1177,14 @@ team are loaded by `src/lib/content.ts`; each falls back to its file in `src/dat
 has entries in Sanity. The total raised and each project's amount are added up from Money
 spent. `studio/scripts/export-current-content.mjs` copies the files into Sanity.
 
-Bank details, legal pages and page text stay in code on purpose.
+Also editable: the donation terms and privacy notice (fixed documents `donation-terms` and
+`privacy`; `src/data/legal.ts` is the fallback), and "Tigrinya website text"
+(`website-text-ti`), the Tigrinya for every phrase in `messages/en.json`. The build copies
+that into `messages/ti.json` (`scripts/pull-tigrinya.mjs`, run by `npm run build`), so
+Tigrinya wording changes need a new deploy. Edit English wording in `messages/en.json`;
+a Tigrinya value set in Sanity wins over the file.
+
+Bank details stay in code on purpose: a stolen editor login must not be able to change them.
 
 ### Events
 

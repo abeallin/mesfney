@@ -106,3 +106,24 @@ export interface VolunteerFormData {
 export type VolunteerInterest = 'fundraising' | 'publicity' | 'events' | 'admin' | 'other';
 
 export type Locale = 'en' | 'ti';
+
+export interface LegalSection {
+  title: string;
+  body: string[];
+}
+
+/** Donation terms or privacy notice (src/data/legal.ts, or Sanity). */
+export interface LegalDocument {
+  id: 'privacy' | 'donation-terms';
+  title: string;
+  titleTi?: string;
+  subtitle: string;
+  subtitleTi?: string;
+  /** Shown on the Tigrinya page when there is no Tigrinya version of the text. */
+  noteTi?: string;
+  /** ISO date of the last published change. */
+  lastUpdated: string;
+  sections: LegalSection[];
+  /** Optional full Tigrinya version; the English text stays authoritative. */
+  sectionsTi?: LegalSection[];
+}

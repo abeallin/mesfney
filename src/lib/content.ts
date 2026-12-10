@@ -3,7 +3,15 @@ import { client, imageUrl } from '@/sanity/client';
 import { projects as localProjects } from '@/data/projects';
 import { financialRecords as localSpending } from '@/data/financials';
 import { teamMembers as localTeam } from '@/data/team';
-import type { FinancialRecord, Project, TeamMember, TeamRole } from '@/types';
+import { donationTerms, privacyNotice } from '@/data/legal';
+import type {
+  FinancialRecord,
+  LegalDocument,
+  LegalSection,
+  Project,
+  TeamMember,
+  TeamRole,
+} from '@/types';
 
 // Projects, money spent and team come from Sanity (https://mesfiney.sanity.studio).
 // Each kind falls back to its file in src/data until it has at least one entry in
@@ -159,4 +167,58 @@ export const getTeam = cache(async (): Promise<TeamMember[]> => {
           order: m.order,
         }));
   return members.filter((m) => m.isCurrent).sort((a, b) => a.order - b.order);
+});
+
+interface SanityLegalDocument {
+  _updatedAt: string;
+  title: string;
+  titleTi?: string;
+  subtitle: string;
+  subtitleTi?: string;
+  noteTi?: string;
+  sections?: { title: string; body?: string }[];
+  sectionsTi?: { title: string; body?: string }[];
+}
+
+// In the Studio a section's text is one box; a blank line starts a new paragraph.
+function toSections(sections: { title: string; body?: string }[] | undefined): LegalSection[] {
+  return (sections ?? [])
+    .filter((s) => s.title)
+    .map((s) => ({
+      title: s.title,
+      body: (s.body ?? '')
+        .replaceAll('\r\n', '\n')
+        .split('\n')
+        .map((line) => line.trim())
+        .join('\n')
+        .split('\n\n')
+        .map((p) => p.trim())
+        .filter(Boolean),
+    }));
+}
+
+/** Donation terms or privacy notice. "Last updated" is the date it was last published in Sanity. */
+export const getLegalDocument = cache(async (id: LegalDocument['id']): Promise<LegalDocument> => {
+  const fallback = id === 'privacy' ? privacyNotice : donationTerms;
+  const doc = client
+    ? await client.fetch<SanityLegalDocument | null>(
+        `*[_type == "legalPage" && _id == $id][0]{
+          _updatedAt, title, titleTi, subtitle, subtitleTi, noteTi, sections, sectionsTi
+        }`,
+        { id },
+      )
+    : null;
+  const sections = toSections(doc?.sections);
+  if (!doc || sections.length === 0) return fallback;
+  return {
+    id,
+    title: doc.title,
+    titleTi: doc.titleTi,
+    subtitle: doc.subtitle,
+    subtitleTi: doc.subtitleTi,
+    noteTi: doc.noteTi,
+    lastUpdated: doc._updatedAt,
+    sections,
+    sectionsTi: toSections(doc.sectionsTi),
+  };
 });

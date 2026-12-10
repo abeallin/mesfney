@@ -22,29 +22,22 @@ export default async function DonatePage({
 }) {
   const { locale } = await params;
   const t = getTranslations(locale);
-  const isTi = locale === 'ti';
 
   const impactTiers = [
     {
       amount: '£25',
-      title: isTi ? 'ናይ ጸወታን ትምህርትን መሳርሒ' : 'Sensory & Play Materials',
-      desc: isTi
-        ? 'ንፍሉይ ድሌት ዘለዎም ቆልዑ መጻወትን መምሃርን ይድግፍ።'
-        : 'Provides educational games, books, and sensory play items for children in Eritrea.',
+      title: t.donate.tier1Title,
+      desc: t.donate.tier1Desc,
     },
     {
       amount: '£100',
-      title: isTi ? 'ኣገደስቲ ናይ ሓገዝ ኣቕሓ' : 'Assistive & Comfort Aid',
-      desc: isTi
-        ? 'በትሪ ምስጓም፡ ኮቦርታታትን መዓልታዊ ናውትን ይቕርብ።'
-        : 'Funds walking sticks, warm blankets, and essential equipment for boarding schools.',
+      title: t.donate.tier2Title,
+      desc: t.donate.tier2Desc,
     },
     {
       amount: '£385',
-      title: isTi ? 'ሓንቲ ናይ ትምህርቲ ላፕቶፕ' : 'Sponsor a School Laptop',
-      desc: isTi
-        ? 'ንተመሃሮ ሓንቲ ምሉእ ላፕቶፕ ይሽፍን (ከም ናይ 2025 ፕሮጀክትና)።'
-        : 'Covers the full cost of one educational laptop, based on our 2025 16-laptop rollout.',
+      title: t.donate.tier3Title,
+      desc: t.donate.tier3Desc,
     },
   ];
 
@@ -79,10 +72,10 @@ export default async function DonatePage({
         {/* Tangible Impact Tiers */}
         <div className="mb-14">
           <p className="text-xs font-semibold uppercase tracking-widest text-brand-700">
-            {isTi ? 'ጽልዋ ልግስኹም' : 'Tangible Impact'}
+            {t.donate.impactKicker}
           </p>
           <h2 className="mt-2 font-serif text-3xl font-semibold text-foreground">
-            {isTi ? 'ልግስኹም እንታይ ይገብር' : 'What Your Generosity Makes Possible'}
+            {t.donate.impactTitle}
           </h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {impactTiers.map((tier, idx) => {
@@ -136,7 +129,7 @@ export default async function DonatePage({
                           : 'inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-700 hover:text-brand-800'
                       }
                     >
-                      <span>{isTi ? 'በዚ መጠን ልገስ' : `Pledge ${tier.amount}`}</span>
+                      <span>{t.donate.pledge.replace('{{amount}}', tier.amount)}</span>
                       <ArrowRight className="size-3.5" />
                     </a>
                   </div>
@@ -186,7 +179,7 @@ export default async function DonatePage({
                   href={`/${locale}/donation-terms`}
                   className="inline-block py-1 font-medium text-trust-700 underline-offset-2 hover:underline"
                 >
-                  {isTi ? 'ናይ ልግሲ ውዕላትን ቅጥዕታትን ኣንብቡ' : 'Read our donation terms'}
+                  {t.donate.readTerms}
                 </Link>
               </p>
               <div className="mt-5 border-t border-border pt-4">
@@ -209,7 +202,7 @@ export default async function DonatePage({
 
           <div className="rounded-3xl border border-border bg-white p-8 shadow-2xs">
             <span className="inline-block rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-800">
-              {isTi ? 'ማሕበረሰብ' : 'Community'}
+              {t.donate.communityBadge}
             </span>
             <h3 className="mt-4 font-serif text-2xl font-semibold text-foreground">
               {t.donate.memberTitle}
@@ -234,17 +227,13 @@ export default async function DonatePage({
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-trust-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-trust-800">
                 <Sparkles className="size-3.5 text-trust-700" />
-                <span>{isTi ? 'ናይ ዓዲ እንግሊዝ ግብሪ ሓገዝ (Gift Aid)' : 'UK Gift Aid Eligible (+25%)'}</span>
+                <span>{t.donate.giftAidBadge}</span>
               </div>
               <h3 className="mt-3 font-serif text-xl font-semibold text-foreground sm:text-2xl">
-                {isTi
-                  ? 'ኣብ ዓዲ እንግሊዝ ግብሪ ትኸፍሉ እንተ ኾይንኩም፡ ልግስኹም ብ25% ይውስኽ'
-                  : 'Boost Your Donation by 25% at No Extra Cost'}
+                {t.donate.giftAidTitle}
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                {isTi
-                  ? 'ከም ኣብ ዓዲ እንግሊዝ ዝተመዝገበ ግብረ-ሰናይ (ቁጽሪ 1139089)፡ ንነፍሲ ወከፍ እትልግስዎ £1 ተወሳኺ 25p ካብ መንግስቲ ክንሓትት ንኽእል ኢና።'
-                  : "As a registered UK charity (#1139089), Mesfiney's Love Foundation can reclaim 25p of Gift Aid for every £1 you donate if you are a UK taxpayer. Ask us for a Gift Aid declaration when making your gift."}
+                {t.donate.giftAidDesc}
               </p>
             </div>
             <a
@@ -253,7 +242,7 @@ export default async function DonatePage({
               rel="noopener noreferrer"
               className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-trust-300 bg-white px-4 py-2.5 text-xs font-semibold text-trust-900 shadow-2xs transition-colors hover:bg-trust-100"
             >
-              <span>{isTi ? 'ምዝገባ ግብረ-ሰናይ ርአ' : 'Verify Charity #1139089'}</span>
+              <span>{t.donate.verifyCharity}</span>
               <ExternalLink className="size-3.5 text-trust-700" />
             </a>
           </div>

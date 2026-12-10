@@ -4,8 +4,10 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { SectionWrapper } from '@/components/layout/section-wrapper';
 import { getProjects } from '@/lib/content';
+import { getTranslations } from '@/lib/get-translations';
 
 export async function FeaturedProjects({ locale }: { locale: string }) {
+  const t = getTranslations(locale);
   const isTi = locale === 'ti';
   // The grid has three columns: the first three projects marked for the home page.
   const highlighted = (await getProjects()).filter((p) => p.featured).slice(0, 3);
@@ -15,15 +17,13 @@ export async function FeaturedProjects({ locale }: { locale: string }) {
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-trust-700">
-            {isTi ? 'ዓወታትና' : 'Proven Track Record'}
+            {t.home.featuredKicker}
           </p>
           <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            {isTi ? 'ዝተዓወትናዮም ፕሮጀክትታት' : 'Selected Projects in Eritrea'}
+            {t.home.featuredTitle}
           </h2>
           <p className="mt-2 text-muted-foreground">
-            {isTi
-              ? 'ካብ 2010 ጀሚሩ ኣብ ኤርትራ ዝተሰርሑ ቀንዲ ስራሓትና'
-              : 'From hospital playrooms to educational laptops for children with special needs.'}
+            {t.home.featuredSubtitle}
           </p>
         </div>
         <Button
@@ -32,7 +32,7 @@ export async function FeaturedProjects({ locale }: { locale: string }) {
           className="rounded-xl border-border bg-white text-foreground hover:bg-muted"
         >
           <Link href={`/${locale}/achievements`}>
-            {isTi ? 'ኩሉ ታሪኽ ርአ' : 'Explore Full Timeline'}
+            {t.home.featuredExplore}
             <ArrowRight className="size-4" />
           </Link>
         </Button>
@@ -120,7 +120,7 @@ export async function FeaturedProjects({ locale }: { locale: string }) {
                           : 'text-[11px] uppercase tracking-wider text-muted-foreground'
                       }
                     >
-                      {isTi ? 'ዝተወጽአ ገንዘብ' : 'Direct Grant'}
+                      {t.home.featuredSpent}
                     </p>
                     <p
                       className={
